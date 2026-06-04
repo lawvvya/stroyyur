@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Юридические услуги для строительных компаний | Ярошкевич В.В.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Hero Section with Background Image */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.95) 0%, rgba(118, 75, 162, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white;
+            padding: 120px 30px;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 0.9em;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        
+        .hero-cta {
+            display: inline-flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+            box-shadow: 0 10px 30px rgba(40,167,69,0.4);
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(40,167,69,0.6);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1em;
+            border: 2px solid white;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #1e3c72;
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 80px 30px;
+            position: relative;
+        }
+        
+        .section:nth-child(even) {
+            background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            color: #1e3c72;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        .section-header p {
+            font-size: 1.2em;
+            color: #666;
+            max-width: 700px;
+            margin: 20px auto 0;
+        }
+        
+        /* Problems Section */
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid #ffc107;
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,193,7,0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .problem-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .problem-card:hover::before {
+            opacity: 1;
+        }
+        
+        .problem-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .problem-card h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        /* Services Section with Images */
+        .services-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .service-showcase-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+            transition: all 0.3s;
+        }
+        
+        .service-showcase-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        
+        .service-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .service-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+        }
+        
+        .service-icon-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 30px;
+            background: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+        
+        .service-content {
+            padding: 35px 30px;
+        }
+        
+        .service-content h3 {
+            color: #1e3c72;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .service-content ul {
+            list-style: none;
+        }
+        
+        .service-content li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .service-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        /* Pricing Section */
+        .pricing-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 80px 30px;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .pricing-card.featured {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+        }
+        
+        .pricing-card h3 {
+            color: #1e3c72;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .pricing-card .price {
+            font-size: 2.5em;
+            color: #28a745;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+        
+        .pricing-card .price span {
+            font-size: 0.5em;
+            color: #666;
+            display: block;
+            font-weight: 400;
+        }
+        
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+            margin: 30px 0;
+        }
+        
+        .pricing-card li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .pricing-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .pricing-card .btn-pricing {
+            display: inline-block;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .pricing-card .btn-pricing:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(40,167,69,0.4);
+        }
+        
+        /* Contract Info */
+        .contract-info {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 25px 30px;
+            margin: 40px auto;
+            max-width: 800px;
+            border-radius: 10px;
+        }
+        
+        .contract-info h4 {
+            color: #1976d2;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .contract-info p {
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        /* Benefits Section */
+        .benefits-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .benefits-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .benefits-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .benefits-list {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .benefit-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .benefit-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5em;
+            flex-shrink: 0;
+        }
+        
+        .benefit-text h4 {
+            color: #1e3c72;
+            margin-bottom: 8px;
+            font-size: 1.2em;
+        }
+        
+        /* About Section */
+        .about-section {
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%),
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            color: white;
+            padding: 100px 30px;
+        }
+        
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-photo {
+            text-align: center;
+        }
+        
+        .about-photo-placeholder {
+            width: 250px;
+            height: 250px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6em;
+            border: 5px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .about-text h3 {
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .about-text ul {
+            list-style: none;
+        }
+        
+        .about-text li {
+            padding: 15px 0;
+            padding-left: 40px;
+            position: relative;
+            font-size: 1.1em;
+        }
+        
+        .about-text li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #ffd700;
+            font-size: 1.2em;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 100px 30px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+        
+        .contact-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .contact-info h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .contact-info > p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 50px;
+        }
+        
+        .contact-details {
+            display: grid;
+            gap: 25px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+        
+        .contact-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+        
+        .contact-item .label {
+            font-size: 1em;
+            opacity: 0.85;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5em;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .cta-phone {
+            display: inline-block;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(40,167,69,0.4);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .cta-phone:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(40,167,69,0.6);
+        }
+        
+        /* Footer */
+        footer {
+            background: #0d1b2a;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .disclaimer {
+            font-size: 0.85em;
+            opacity: 0.7;
+            margin-top: 15px;
+        }
+        
+        .disclaimer a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .benefits-wrapper,
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-showcase {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+            
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">⚖️ Специализация: гражданское право</div>
+            <h1>Юридическая защита строительного бизнеса</h1>
+            <p class="hero-subtitle">Профессиональное правовое сопровождение строительных компаний от Ярошкевич Веры Викторовны</p>
+            <div class="hero-cta">
+                <a href="tel:+79140576440" class="btn-primary">
+                    📞 +7 (914) 057-64-40
+                </a>
+                <a href="#pricing" class="btn-secondary">
+                    Тарифы
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="section-header">
+            <h2>Тарифы на аутсорсинг</h2>
+            <p>Выберите подходящий пакет юридических услуг для вашей компании</p>
+        </div>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>🔹 БАЗОВЫЙ</h3>
+                <div class="price">от 30 000 ₽<span>в месяц</span></div>
+                <ul>
+                    <li>Экспертиза договоров (до 5 в месяц)</li>
+                    <li>Консультации по текущим вопросам</li>
+                    <li>Претензионная работа (до 3 претензий)</li>
+                    <li>Идеально для небольших компаний</li>
+                </ul>
+                <a href="tel:+79140576440" class="btn-pricing">Выбрать</a>
+            </div>
+            
+            <div class="pricing-card featured">
+                <div class="pricing-badge">ПОПУЛЯРНЫЙ</div>
+                <h3>🔹 ОПТИМАЛЬНЫЙ</h3>
+                <div class="price">от 50 000 ₽<span>в месяц</span></div>
+                <ul>
+                    <li>Разработка и экспертиза договоров (до 15)</li>
+                    <li>Полное досудебное урегулирование споров</li>
+                    <li>Представительство в суде (до 3 дел)</li>
+                    <li>Абонентское юридическое сопровождение</li>
+                    <li>Для средних строительных компаний</li>
+                </ul>
+                <a href="tel:+79140576440" class="btn-pricing">Выбрать</a>
+            </div>
+            
+            <div class="pricing-card">
+                <h3>🔹 ПРЕМИУМ</h3>
+                <div class="price">от 85 000 ₽<span>в месяц</span></div>
+                <ul>
+                    <li>Неограниченное количество договоров</li>
+                    <li>Полное правовое сопровождение проектов</li>
+                    <li>Досудебное урегулирование без ограничений</li>
+                    <li>Представительство в судах (без ограничений)</li>
+                    <li>Приоритетная поддержка 24/7</li>
+                </ul>
+                <a href="tel:+79140576440" class="btn-pricing">Выбрать</a>
+            </div>
+        </div>
+        
+        <div class="contract-info">
+            <h4>📋 Заключение договора</h4>
+            <p>После выбора тарифа мы заключаем официальный договор на оказание юридических услуг с четким описанием объема работ, сроков и стоимости. Все условия согласовываются индивидуально под потребности вашей компании.</p>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Знакомые ситуации?</h2>
+                <p>Каждый третий договор подряда содержит критические ошибки</p>
+            </div>
+            <div class="problems-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">📋</div>
+                    <h3>Проблемы с приемкой</h3>
+                    <p>Заказчик отказывается подписывать акт приемки работ без обоснованных причин</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">⏱️</div>
+                    <h3>Срыв сроков</h3>
+                    <p>Субподрядчики не выполняют обязательства в установленные сроки</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">💰</div>
+                    <h3>Финансовые риски</h3>
+                    <p>Платите за чужие ошибки из-за неправильного распределения рисков</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">⚖️</div>
+                    <h3>Судебные споры</h3>
+                    <p>Претензии предъявляют годами после сдачи объекта</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">📄</div>
+                    <h3>Некачественные договоры</h3>
+                    <p>Смешаны признаки договора подряда и поставки</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🔧</div>
+                    <h3>Гарантийные обязательства</h3>
+                    <p>Неправильно установлен гарантийный срок</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Комплекс юридических услуг</h2>
+                <p>Полное правовое сопровождение вашего строительного бизнеса</p>
+            </div>
+            <div class="services-showcase">
+                <div class="service-showcase-card">
+                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="service-icon-overlay">📄</div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Разработка договоров</h3>
+                        <ul>
+                            <li>Договоры строительного подряда (генподряд, субподряд)</li>
+                            <li>Договоры поставки стройматериалов</li>
+                            <li>Договоры возмездного оказания услуг</li>
+                            <li>Экспертиза существующих договоров</li>
+                            <li>Исключение скрытых рисков и ошибок</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-showcase-card">
+                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="service-icon-overlay">⚖️</div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Досудебное урегулирование</h3>
+                        <ul>
+                            <li>Претензионная работа с контрагентами</li>
+                            <li>Переговоры по качеству работ и срокам</li>
+                            <li>Вопросы оплаты и расчетов</li>
+                            <li>Минимизация судебных издержек</li>
+                            <li>Медиация и альтернативное разрешение споров</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-showcase-card">
+                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="service-icon-overlay">🏛️</div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Представительство в суде</h3>
+                        <ul>
+                            <li>Защита в арбитражных судах</li>
+                            <li>Взыскание задолженностей</li>
+                            <li>Оспаривание необоснованных претензий</li>
+                            <li>Споры с заказчиками и подрядчиками</li>
+                            <li>Полное процессуальное сопровождение</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Почему аутсорсинг выгоднее?</h2>
+                <p>Сравнение стоимости юридических услуг</p>
+            </div>
+            <div class="benefits-wrapper">
+                <div class="benefits-image">
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Юридическая консультация">
+                </div>
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">💰</div>
+                        <div class="benefit-text">
+                            <h4>Экономия до 60%</h4>
+                            <p>На содержании юридического отдела без потери качества</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🎯</div>
+                        <div class="benefit-text">
+                            <h4>Узкая специализация</h4>
+                            <p>Глубокие знания в гражданском праве</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">⚡</div>
+                        <div class="benefit-text">
+                            <h4>Гибкие условия</h4>
+                            <p>Оплачиваете только реально нужные услуги</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🚀</div>
+                        <div class="benefit-text">
+                            <h4>Без лишних затрат</h4>
+                            <p>Нет НДФЛ, страховых взносов, отпускных</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-content">
+            <div class="about-photo">
+                <div class="about-photo-placeholder">⚖️</div>
+            </div>
+            <div class="about-text">
+                <h3>Ярошкевич Вера Викторовна</h3>
+                <ul>
+                    <li>Гражданско-правовой юрист с 2012 года</li>
+                    <li>Специализация: гражданское право и договорные отношения</li>
+                    <li>Успешное досудебное урегулирование сотен строительных споров</li>
+                    <li>Практический опыт защиты интересов подрядчиков и заказчиков</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h2>Защитите свой бизнес сегодня!</h2>
+                <p>Первая консультация — бесплатно!</p>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span class="label">📞 Телефон</span>
+                        <a href="tel:+79140576440">+7 (914) 057-64-40</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="label">✉️ Email</span>
+                        <a href="mailto:law.vv.ya@mail.ru">law.vv.ya@mail.ru</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="label">🌐 GitHub</span>
+                        <a href="https://github.com/lawvvya/stroyyur" target="_blank">github.com/lawvvya/stroyyur</a>
+                    </div>
+                </div>
+                
+                <a href="tel:+79140576440" class="cta-phone">📞 Позвонить сейчас</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Ярошкевич Вера Викторовна. Все права защищены.</p>
+        <p style="margin-top: 10px; opacity: 0.8; font-size: 0.9em;">Профессиональные юридические услуги для строительных компаний</p>
+        <p class="disclaimer">Информация на сайте <a href="#">не является публичной офертой</a></p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.problem-card, .service-showcase-card, .benefit-item, .pricing-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
